@@ -1,90 +1,168 @@
-# Pakistan Statutory Law AI Assistant & Legal Intelligence Engine
+name:	sohailahmed-bsrh/pakistan-law-helper
+description:	Specialized retrieval-augmented legal research assistant covering Pakistan penal and civil statutes.
+--
+# Pakistan Law Helper - Statutory RAG Intelligence Platform
 
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square&logo=python)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com/)
-[![LangChain](https://img.shields.io/badge/Framework-LangChain-1C3C3C?style=flat-square)](https://www.langchain.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald?style=flat-square)](LICENSE)
-
-A high-precision legal intelligence assistant and Retrieval-Augmented Generation (RAG) system specialized in Pakistani statutory law, constitutional articles, provincial enactments, and legal precedent retrieval.
-
----
-
-## Legal Intelligence Architecture
-
-```mermaid
-flowchart TD
-    A[Statutory Codebase: PPC, CrPC, CPC, Constitution, Provincial Acts] --> B[Hierarchical Chunking & Section Indexing]
-    B --> C[Dense Vector Embedding Model]
-    C --> D[Vector Knowledge Store]
-    E[Natural Language Legal Query] --> F[Hybrid Search: Semantic + BM25 Keyword]
-    D & F --> G[Contextual Statute Retrieval]
-    G --> H[LLM Grounded Legal Reasoning]
-    H --> I[Citations, Section Clauses & Plain-Language Summary]
-```
+<p align="center">
+  <a href="https://sohail.devsil.com"><strong>Portfolio</strong></a> | 
+  <a href="https://github.com/sohailahmed-bsrh"><strong>GitHub Profile</strong></a> | 
+  <a href="https://github.com/sohailahmed-bsrh/pakistan-law-helper"><strong>Source Repository</strong></a>
+</p>
 
 ---
 
-## Corpus Coverage & Statutory Scope
+## Executive Summary & Problem Statement
 
-| Statutory Domain | Primary Legal Instruments |
-|:---|:---|
-| **Criminal Law** | Pakistan Penal Code (PPC 1860), Code of Criminal Procedure (CrPC 1898) |
-| **Constitutional Law** | Constitution of the Islamic Republic of Pakistan (1973) & Fundamental Rights |
-| **Civil & Procedure** | Code of Civil Procedure (CPC 1908), Specific Relief Act, Contract Act (1872) |
-| **Provincial & Regional** | Gilgit-Baltistan Acts, Provincial Service Regulations, Local Government Ordinances |
+Legal research in the Pakistani jurisprudence system is hindered by fragmented statutory archives, scattered provincial amendments, and dense statutory language across decades of legislative gazettes. Legal practitioners, law students, and citizens face significant overhead when cross-referencing procedural codes against relevant precedent and constitutional provisions.
 
----
-
-## Technical Features
-
-- **Strict Hallucination Mitigation**: Uses bounded RAG pipelines with direct statute citations, preventing synthetic case references.
-- **Section-Level Precision**: Cites specific sub-sections, exceptions, and statutory punishments.
-- **Bilingual Legal Synthesis**: Queryable in English and Urdu legal terminology.
-
----
-
-## Local Setup & Reproduction
-
-```bash
-git clone https://github.com/sohailahmed-bsrh/pakistan-law-helper.git
-cd pakistan-law-helper
-python -m venv venv
-venv\Scripts\activate
-pip install -r backend/requirements.txt # or root requirements
-uvicorn backend.main:app --reload
-```
----
-
-## Author & Engineering Profile
+Pakistan Law Helper solves this challenge through a specialized Retrieval-Augmented Generation (RAG) platform. By indexing federal statutes, provincial amendments, and procedural codes, the platform retrieves statutory sections with citation accuracy, providing structured legal analysis while eliminating hallucinations.
 
 <div align="center">
-  <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="115" height="115" style="border-radius: 50%; border: 3px solid #047857;" alt="Sohail Ahmed"/>
-  <br/>
-  <h3>Sohail Ahmed</h3>
-  <p><strong>AI Engineer | Machine Learning Specialist | Full-Stack AI Developer</strong></p>
-  <p>Specialized in predictive analytics, deep neural pipelines, enterprise software, and scalable machine learning systems.</p>
-
-  <p>
-    <a href="https://github.com/sohailahmed-bsrh" target="_blank">
-      <img src="https://img.shields.io/badge/GitHub-sohailahmed--bsrh-181717?style=flat-square&logo=github" alt="GitHub"/>
-    </a>
-    <a href="https://sohailahmed-bsrh.github.io/myportfolio/" target="_blank">
-      <img src="https://img.shields.io/badge/Portfolio-Live%20Website-0284C7?style=flat-square&logo=google-chrome&logoColor=white" alt="Portfolio"/>
-    </a>
-    <a href="https://wa.me/923295619719" target="_blank">
-      <img src="https://img.shields.io/badge/WhatsApp-%2B92%20329%205619719-25D366?style=flat-square&logo=whatsapp" alt="WhatsApp"/>
-    </a>
-    <a href="mailto:bsrh.tech@gmail.com">
-      <img src="https://img.shields.io/badge/Email-bsrh.tech%40gmail.com-EA4335?style=flat-square&logo=gmail" alt="Email"/>
-    </a>
-  </p>
-
-  <p>
-    <em>Open for collaborative engineering, advanced ML/DL initiatives, and technical leadership roles worldwide.</em>
-  </p>
+  <img src="frontend/src/assets/images/pakistan-law.jpeg" width="650" alt="Pakistan Law Helper Banner"/>
+  <p><em>Statutory intelligence architecture for federal and provincial legal research.</em></p>
 </div>
 
 ---
 
-### License
-This repository is licensed under the [MIT License](LICENSE) - free for academic, enterprise benchmarking, and commercial deployment.
+## Real-World Industry Applications
+
+- **Legal Practice Research**: Litigators query procedural requirements under the Code of Criminal Procedure (CrPC) and Civil Procedure Code (CPC) with immediate statutory section references.
+- **Corporate Compliance**: Corporate legal teams cross-examine federal tax, labor, and commercial laws with provincial-level variances across Punjab, Sindh, KPK, and Balochistan.
+- **Academic Legal Studies**: Law students and researchers examine constitutional provisions, statutory cross-references, and procedural frameworks in a single interface.
+- **Citizen Legal Access**: Provides accessible, structured explanations of statutory rights and regulatory requirements in plain language with verified legal citations.
+
+---
+
+## Technical Architecture & Engineering Walkthrough
+
+The platform operates across an end-to-end statutory ingestion, vectorization, and grounded generation lifecycle:
+
+```
+[Statutory Acts & Codes] 
+        │
+        ▼
+[Document Parsing & Semantic Section Chunking]
+        │
+        ▼
+[High-Dimensional Vector Embeddings (Sentence Transformers)]
+        │
+        ▼
+[Vector Database Storage (FAISS / Chroma Vector Index)]
+        │
+   [User Query] ──► [Jurisdiction Filtering] ──► [Top-K Semantic Retrieval]
+                                                          │
+                                                          ▼
+                                            [LLM Context Injection & Citation Grounding]
+                                                          │
+                                                          ▼
+                                            [FastAPI REST Response with Section References]
+```
+
+### Step 1: Document Processing and Chunking
+Legal texts possess strict hierarchical structures (Part, Chapter, Section, Sub-section, Proviso). Standard fixed-token window chunking breaks legal dependencies. The ingestion pipeline (`backend/ingest_laws.py`) employs statutory boundary chunking, preserving section headers, numbers, and provisos in the same chunk metadata.
+
+### Step 2: Vector Embedding & Storage
+Chunks are encoded into vector space using semantic legal embeddings, mapping legal terminology to relevant statutory provisions. High-dimensional vectors are stored with jurisdiction tags (`Federal`, `Punjab`, `Sindh`, `Khyber Pakhtunkhwa`, `Balochistan`, `Islamabad Capital Territory`, `Azad Jammu & Kashmir`, `Gilgit-Baltistan`).
+
+### Step 3: Jurisdictional Filtering & Hybrid Retrieval
+Incoming user queries pass through an entity and jurisdiction classifier. The retrieval engine filters vector space by target jurisdiction before executing semantic similarity search, preventing cross-jurisdiction statutory confusion.
+
+### Step 4: Grounded Legal Generation
+The top retrieved statutory chunks are formatted with explicit citation requirements (`backend/app/rag.py` and `backend/app/answer.py`). The generation engine constructs responses citing specific section numbers, act names, and applicable provisions without speculative legal advice.
+
+### Step 5: Web Interface & Jurisdiction Selector
+The React/Vite front-end provides an intuitive legal workspace, featuring provincial seal iconography, query history, citation display cards, and instant query execution.
+
+---
+
+## User Interface & Application Showcase
+
+<table width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <img src="frontend/src/screenshots/1.jpeg" width="460" alt="Legal Query Interface"/>
+      <p><strong>Primary Legal Assistant Dashboard</strong><br/>Jurisdiction selection and natural language query input.</p>
+    </td>
+    <td width="50%" align="center">
+      <img src="frontend/src/screenshots/2.jpg" width="460" alt="Statutory Search Results"/>
+      <p><strong>Statutory Search and Citation Retrieval</strong><br/>Structured section identification with legal citations.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="frontend/src/screenshots/3.jpg" width="460" alt="Provincial Selection"/>
+      <p><strong>Provincial Law Jurisdiction Selector</strong><br/>Granular routing across provincial and federal statutory codes.</p>
+    </td>
+    <td width="50%" align="center">
+      <img src="frontend/src/screenshots/4.jpg" width="460" alt="Section Analysis"/>
+      <p><strong>Detailed Legal Provision Breakdown</strong><br/>Contextual explanations of procedural requirements.</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="frontend/src/screenshots/5.jpg" width="650" alt="Full Analysis View"/>
+      <p><strong>Comprehensive Statutory Report View</strong><br/>Multi-section cross-referencing and statutory citations.</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Technology Stack & Implementation Specifications
+
+| Component | Technology | Version | Architectural Function |
+| :--- | :--- | :--- | :--- |
+| **Backend Framework** | FastAPI | 0.104+ | Asynchronous RESTful API for query execution and ingestion |
+| **RAG Orchestration** | LangChain / Python RAG | 0.1+ | Prompt engineering, context synthesis, and chunk retrieval |
+| **Vector Storage** | FAISS / ChromaDB | Latest | In-memory and persistent high-dimensional similarity index |
+| **Embeddings** | HuggingFace Sentence Transformers | Latest | Semantic vectorization of statutory clauses |
+| **Frontend Runtime** | React.js with Vite | 18.x | High-performance reactive client interface |
+| **Styling & UI** | Tailwind CSS | 3.x | Clean responsive typography and jurisdiction badges |
+| **Runtime Environment** | Python 3.10+ / Node 18+ | Production | Containerized and reproducible service execution |
+
+---
+
+## Installation & Setup Guide
+
+### 1. Backend Service
+```bash
+cd backend
+python -m venv venv
+# Windows: venv\Scripts^Gctivate | Unix: source venv/bin/activate
+pip install -r requirements.txt
+python ingest_laws.py
+uvicorn app.main:app --reload --port 8000
+```
+
+### 2. Frontend Client
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## Author & Contact Information
+
+<table width="100%">
+  <tr>
+    <td width="150" align="center" valign="middle">
+      <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="120" style="border-radius: 50%;" alt="Sohail Ahmed"/>
+    </td>
+    <td>
+      <h3>Sohail Ahmed</h3>
+      <p><strong>Senior Software Engineer & AI Systems Architect</strong></p>
+      <p>Specializing in Full-Stack AI Application Development, Computer Vision, Deep Learning Pipelines, and Scalable Automation Architectures.</p>
+      <p>
+        <a href="https://sohail.devsil.com"><strong>Portfolio Website</strong></a> | 
+        <a href="https://github.com/sohailahmed-bsrh"><strong>GitHub Profile</strong></a> | 
+        <a href="https://www.linkedin.com/in/sohail-ahmed-devsil/"><strong>LinkedIn</strong></a> | 
+        <a href="https://www.kaggle.com/sohail2411126"><strong>Kaggle</strong></a> | 
+        <a href="https://x.com/ahmed241126"><strong>Twitter/X</strong></a> | 
+        <a href="mailto:se906403@gmail.com"><strong>Email Contact</strong></a>
+      </p>
+    </td>
+  </tr>
+</table>
+
